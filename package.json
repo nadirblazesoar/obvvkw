@@ -1,0 +1,93 @@
+{
+  "name": "hood-mcp",
+  "version": "0.1.1",
+  "mcpName": "io.github.nirholas/hood-mcp",
+  "description": "Model Context Protocol servers for Robinhood Chain (chain ID 4663): a zero-config read-only data server (Stock Token quotes, multiplier-correct portfolios, memecoin launches, chain stats) and an explicitly opt-in trading server (guarded swaps + USDG transfers with hard spend caps and a confirm gate).",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "robinhood",
+    "robinhood-chain",
+    "stock-tokens",
+    "tokenized-equities",
+    "usdg",
+    "chainlink",
+    "uniswap",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "mcp-server",
+    "hood-mcp",
+    "hoodchain",
+    "evm",
+    "uniswap-v3",
+    "web3"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "nirholas (https://x.com/nichxbt)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/robinhood-chain-mcp.git"
+  },
+  "homepage": "https://nirholas.github.io/robinhood-chain-mcp/",
+  "bugs": {
+    "url": "https://github.com/nirholas/robinhood-chain-mcp/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "bin": {
+    "hood-mcp": "./dist/data-server.js",
+    "hood-mcp-trading": "./dist/trading-server.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./data-server": "./dist/data-server.js",
+    "./trading-server": "./dist/trading-server.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "dev:data": "tsx src/data-server.ts",
+    "dev:trading": "tsx src/trading-server.ts",
+    "start": "node dist/data-server.js",
+    "docs:tools": "tsx scripts/generate-tools-doc.mjs",
+    "test": "vitest run tests/schema.test.ts tests/trading-guards.test.ts tests/version.test.ts",
+    "test:live": "vitest run -c vitest.live.config.ts tests/data-client.live.test.ts --testTimeout 120000",
+    "test:swap": "vitest run -c vitest.live.config.ts tests/trading-swap.live.test.ts --testTimeout 180000",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "hoodchain": "^0.1.0",
+    "viem": "^2.58.13",
+    "ws": "^8.23.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "ws": "$ws",
+    "cross-spawn": "^7.1.2"
+  }
+}
